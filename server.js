@@ -15,16 +15,17 @@ app.prepare()
     server.get('/person/:id', (req, res) => {
         const actualPage = '/details'
         const queryParams = { id: req.params.id }
-        app.render(req, res, actualPage, queryParams)
+        return handle(req, res, { pathname: actualPage, query: queryParams })
     })
 
     server.get('*', (req, res) => {
         return handle(req, res)
     })
 
-    server.listen(3000, (err) => {
+    const port = Number(process.env.PORT || 3000)
+    server.listen(port, (err) => {
     if (err) throw err
-    console.log('> Ready on http://localhost:3000')
+    console.log(`> Ready on http://localhost:${port}`)
     })
 })
 .catch((ex) => {

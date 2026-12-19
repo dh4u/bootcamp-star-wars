@@ -6,6 +6,7 @@ import Link from 'next/link'
 That's the library we are going to use to fetch data. 
 It's a simple implementation of the browser fetch API, but works both in client and server environments. */
 import fetch from 'isomorphic-unfetch'
+import { starWarsApi } from '../lib/starWarsApi'
 
 // Index is the function that is rendered. Output the props.data values that we are interested in
 const Index = (props) => (
@@ -141,15 +142,16 @@ In the code below, we are fetching five random Star Wars characters and passing 
 Index.getInitialProps = async (req) => {
     
     // get the person detail. the data variable will be used as the "base" and we will add more detail to it
-    const res = await fetch(`https://swapi.co/api/people/${req.query.id}?format=json`)
+    const res = await fetch(`${starWarsApi}/people/${req.query.id}?format=json`)
     let data = await res.json() 
     
     //console.log("**** randomCharacter ****")
     //console.log(data)
 
     // get the character's species and add that to the data variable
-    let species = await fetch(data.species[0])
-    species = await species.json()
+    let species = data.species?.[0]
+        ? await (await fetch(data.species[0])).json()
+        : { name: 'Unknown' }
     data.speciesDetail = species
     //console.log("**** species ****")
     //console.log(data.speciesDetail)
@@ -157,7 +159,7 @@ Index.getInitialProps = async (req) => {
     // get detail about the films the character is in and add that to the data variable
     let films = []
     for (const film of data.films){
-        const thisFilm = await fetch(film)
+        let thisFilm = await fetch(film)
         thisFilm = await thisFilm.json()
         //console.log("*********** film ******************")
         //console.log(thisFilm)
@@ -168,8 +170,9 @@ Index.getInitialProps = async (req) => {
     //console.log(data.filmDetails)
 
     // get the character's homeworld and add that to the data variable
-    let homeworld = await fetch(data.homeworld)
-    homeworld = await homeworld.json()
+    let homeworld = data.homeworld
+        ? await (await fetch(data.homeworld)).json()
+        : { name: 'Unknown' }
     //console.log("**** homeworld ****")
     //console.log(homeworld) 
     data.homeworldDetail = homeworld

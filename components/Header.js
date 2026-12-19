@@ -1,21 +1,19 @@
 import Link from 'next/link'
+import { useEffect, useState } from 'react'
 
-const linkStyle = {
-  marginRight: 15
-}
+const linkStyle = { marginRight: 15 }
 
-const randomNumberHead = (Math.floor(Math.random() * (87 - 1)) + 1)
-const headerlink = `/person/${randomNumberHead}`
-
-const Header = () => (
+export default function Header() {
+  const [characterId, setCharacterId] = useState(1)
+  useEffect(() => {
+    setCharacterId(Math.floor(Math.random() * 86) + 1)
+  }, [])
+  return (
     <div>
-        <Link href="/">
-          <a style={linkStyle}>Home</a>
-        </Link>
-        <Link as={headerlink} href={`/details?id=${randomNumberHead}&format=json`}>
-          <a style={linkStyle}>Details for a Random Character</a>
-        </Link>
+      <Link href="/" style={linkStyle}>Home</Link>
+      <Link as={`/person/${characterId}`} href={`/details?id=${characterId}&format=json`} style={linkStyle}>
+        Details for a Random Character
+      </Link>
     </div>
-)
-
-export default Header
+  )
+}

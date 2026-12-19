@@ -35,3 +35,10 @@ This will install the node dependencies.
 
 Runs the app in the development mode.<br>
 Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+
+## Browser tests
+
+Use Node 22 and run `npm ci`, then `npx playwright install chromium` and `npm run test:e2e`.
+The tests build the production app and use a local Star Wars API fixture.
+Set `PLAYWRIGHT_CHROME_PATH` to use an existing Chrome executable.
+The API base can be overridden with `NEXT_PUBLIC_STAR_WARS_API_BASE_URL` at build time.
