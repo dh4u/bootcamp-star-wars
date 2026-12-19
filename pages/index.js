@@ -6,6 +6,7 @@ import Link from 'next/link'
 That's the library we are going to use to fetch data. 
 It's a simple implementation of the browser fetch API, but works both in client and server environments. */
 import fetch from 'isomorphic-unfetch'
+import { starWarsApi } from '../lib/starWarsApi'
 import generateRange from '../components/helpers'
 
 // Index is the function that is rendered
@@ -17,7 +18,7 @@ const Index = (props) => (
       {Array.from(props.randomCharacters).map(randomCharacter => (
         <li key={randomCharacter.id}>
           <Link as={`/person/${randomCharacter.id}`} href={`/details?id=${randomCharacter.id}&format=json`}>
-            <a>{randomCharacter.name}</a>
+            {randomCharacter.name}
           </Link>
         </li>
       ))}
@@ -32,7 +33,7 @@ With that, we can fetch data for a given page via a remote data source and pass 
 We can write our getInitialProps to work on both server and the client. So, Next.js can use it on both client and server.
 In the code below, we are fetching five random Star Wars characters and passing them into our page as the 'randomCharacters' prop. */
 Index.getInitialProps = async function() {
-    const peopleURL = "https://swapi.co/api/people/"
+    const peopleURL = `${starWarsApi}/people/`
     let randomCharacters = []
     const res = await fetch(peopleURL)
     let data = await res.json()  
