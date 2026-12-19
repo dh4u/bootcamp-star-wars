@@ -157,7 +157,7 @@ Index.getInitialProps = async (req) => {
     // get detail about the films the character is in and add that to the data variable
     let films = []
     for (const film of data.films){
-        const thisFilm = await fetch(film)
+        let thisFilm = await fetch(film)
         thisFilm = await thisFilm.json()
         //console.log("*********** film ******************")
         //console.log(thisFilm)
